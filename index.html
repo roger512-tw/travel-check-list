@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>wei｜行李確認清單</title>
-  <meta name="apple-mobile-web-app-title" content="wei 行李清單">
+  <title>京旅支度帳｜wei</title>
+  <meta name="apple-mobile-web-app-title" content="京旅支度帳">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#F4EFE6">
@@ -96,21 +96,14 @@
       box-shadow: 0 2px 10px rgba(43, 35, 29, 0.06);
     }
 
-    /* 傳統落款朱印章 */
-    .hanko {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid var(--accent);
-      color: var(--accent);
-      background: rgba(168, 50, 38, 0.05);
-      border-radius: 3px;
-      padding: 1px 6px;
+    /* 低調枯金襯線落款 */
+    .wei-sig {
       font-family: 'Shippori Mincho', 'Noto Serif TC', serif;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      line-height: 1.2;
-      box-shadow: inset 0 0 0 1px rgba(168, 50, 38, 0.16);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #8E6A28;
+      border-bottom: 1px solid rgba(182, 141, 64, 0.5);
+      padding-bottom: 0.5px;
     }
 
     /* 和紙摺帖卡片：溫潤宣紙與雙線框感 */
@@ -288,7 +281,7 @@
   <div id="app" v-cloak>
     <header class="py-3">
       <div class="max-w-lg mx-auto px-3.5">
-        <!-- 頂部標題：京都鳥居徽章 + wei 朱印落款 + 進度條 -->
+        <!-- 頂部標題：京都鳥居徽章 + 京旅支度帳標題 + 進度條 -->
         <div class="flex items-center justify-between gap-3 mb-2.5">
           <div class="flex items-center gap-2.5 min-w-0">
             <!-- 京都鳥居木框徽章 SVG -->
@@ -305,14 +298,12 @@
               </svg>
             </div>
             <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="hanko text-[11px] shrink-0">wei</span>
-                <h1 class="font-kyoto text-[17px] font-bold tracking-wider truncate" style="color:var(--ink)">
-                  行李確認清單
-                </h1>
-              </div>
-              <p class="text-[11px] tracking-wide truncate mt-0.5" style="color:var(--sub)">
-                京旅支度帳 · 進度自動儲存
+              <h1 class="font-kyoto text-[18px] font-bold tracking-[0.12em] truncate leading-tight"
+                style="color:var(--ink)">
+                京旅支度帳
+              </h1>
+              <p class="text-[11px] tracking-wide truncate mt-1" style="color:var(--sub)">
+                <span class="wei-sig">wei</span> 旅裝點檢 · 進度自動儲存
               </p>
             </div>
           </div>
@@ -334,7 +325,7 @@
         <!-- 緊湊工具列 -->
         <div class="flex items-center gap-1.5">
           <div class="relative flex-1 min-w-0">
-            <input v-model="query" placeholder="搜尋行囊物品..."
+            <input v-model="query" placeholder="搜尋旅裝物品..."
               class="kyoto-input w-full h-8 pl-2.5 pr-6 text-xs outline-none">
             <button v-if="normalizedQuery" @click="query = ''" class="absolute right-2 top-1/2 -translate-y-1/2 text-xs"
               style="color:var(--muted)">✕</button>
@@ -409,7 +400,7 @@
       <!-- 狀態摘要與展開/收合控制 -->
       <div class="flex items-center justify-between text-[11px] font-bold mb-3 px-0.5">
         <span class="font-kyoto tracking-wide" style="color:var(--sub)">
-          wei の行囊：已備齊 {{ doneCount }} / {{ totalCount }} 項（{{ pct }}%）
+          wei の旅裝：已備齊 {{ doneCount }} / {{ totalCount }} 項（{{ pct }}%）
         </span>
         <button v-if="db.cats.length" @click="toggleAllExpand" class="kyoto-btn px-2.5 py-1 text-[11px] soft-pill">
           {{ allExpanded ? '收合全部大項' : '展開全部大項' }}
@@ -419,7 +410,7 @@
       <!-- 全部打包完成祝賀橫幅（苔綠和風） -->
       <div v-if="!loadError && totalCount && doneCount === totalCount"
         class="mb-3.5 p-3 rounded-lg text-center text-xs font-bold tracking-wider done-pill font-kyoto shadow-sm">
-        🍁 行囊皆已點檢完備！祝 wei 旅途順心平安。
+        🍁 旅裝皆已點檢完備！祝 wei 旅途順心平安。
       </div>
 
       <div class="space-y-3">
@@ -433,11 +424,11 @@
           <div v-if="!db.cats.length" class="kyoto-card px-5 py-8 text-center space-y-3">
             <div class="inline-flex items-center justify-center w-12 h-12 rounded-full mx-auto"
               style="background:var(--soft); border: 1px solid var(--border); color:var(--accent);">
-              <span class="font-kyoto text-xl font-bold">帖</span>
+              <span class="font-kyoto text-xl font-bold">帳</span>
             </div>
             <div class="space-y-1">
               <h2 class="font-kyoto text-[16px] font-bold tracking-wider" style="color:var(--ink)">
-                wei 的行囊手帖目前為空白
+                wei 的支度帳目前為空白
               </h2>
               <p class="text-xs leading-relaxed" style="color:var(--sub)">
                 您可以直接點擊下方按鈕於網頁建立大項與物品，<br>
@@ -513,9 +504,9 @@
       <div class="mt-7">
         <div class="kyoto-divider mb-4"></div>
         <div class="flex justify-center items-center gap-4 text-[11px]" style="color:var(--muted)">
-          <button @click="askAction('reset')" class="hover:underline">🔄 重置勾選狀態</button>
+          <button @click="askAction('reset')" class="hover:underline">🔄 重啟點檢</button>
           <span>｜</span>
-          <button @click="askAction('restore')" class="hover:underline">📜 重新載入 checklist.js</button>
+          <button @click="askAction('restore')" class="hover:underline">📜 還原預設支度</button>
         </div>
       </div>
     </main>
@@ -793,7 +784,7 @@
         );
 
         const modalTitle = computed(() =>
-          modalAct.value === 'reset' ? '重置 wei 的勾選狀態？' : '重新載入 checklist.js？'
+          modalAct.value === 'reset' ? '重啟 wei 的旅裝點檢？' : '還原預設支度清單？'
         );
         const modalDesc = computed(() =>
           modalAct.value === 'reset'
