@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>行李確認清單</title>
+  <meta name="apple-mobile-web-app-title" content="行李確認清單">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#FAF7F2">
+
+  <!-- 內嵌手繪可愛行李箱 Icon（保留暖陽金橘手繪行李箱圖示，免外部圖檔） -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23F6D365'/%3E%3Cstop offset='100%25' stop-color='%23FDA085'/%3E%3C/linearGradient%3E%3ClinearGradient id='s' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFF3CD'/%3E%3Cstop offset='100%25' stop-color='%23F59E42'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23g)'/%3E%3Crect x='11' y='11' width='158' height='158' rx='33' fill='none' stroke='%23FFFFFF' stroke-width='2.5' stroke-dasharray='6 5' opacity='0.8'/%3E%3Crect x='74' y='28' width='32' height='26' rx='6' fill='none' stroke='%235D4037' stroke-width='4.5'/%3E%3Crect x='80' y='24' width='20' height='7' rx='3' fill='%23E07A5F'/%3E%3Crect x='48' y='50' width='84' height='96' rx='15' fill='url(%23s)' stroke='%235D4037' stroke-width='3.5'/%3E%3Crect x='58' y='60' width='64' height='76' rx='9' fill='%23FFFBEB' stroke='%235D4037' stroke-width='2'/%3E%3Crect x='65' y='50' width='8' height='96' fill='%23E07A5F'/%3E%3Crect x='107' y='50' width='8' height='96' fill='%23E07A5F'/%3E%3Crect x='62' y='83' width='14' height='8' rx='2.5' fill='%23F4D35E' stroke='%235D4037' stroke-width='1.5'/%3E%3Crect x='104' y='83' width='14' height='8' rx='2.5' fill='%23F4D35E' stroke='%235D4037' stroke-width='1.5'/%3E%3Cpath d='M76,50 Q90,40 104,50' fill='none' stroke='%235D4037' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='63' cy='151' r='6.5' fill='%235D4037'/%3E%3Ccircle cx='117' cy='151' r='6.5' fill='%235D4037'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23F6D365'/%3E%3Cstop offset='100%25' stop-color='%23FDA085'/%3E%3C/linearGradient%3E%3ClinearGradient id='s' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFF3CD'/%3E%3Cstop offset='100%25' stop-color='%23F59E42'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23g)'/%3E%3Crect x='11' y='11' width='158' height='158' rx='33' fill='none' stroke='%23FFFFFF' stroke-width='2.5' stroke-dasharray='6 5' opacity='0.8'/%3E%3Crect x='74' y='28' width='32' height='26' rx='6' fill='none' stroke='%235D4037' stroke-width='4.5'/%3E%3Crect x='80' y='24' width='20' height='7' rx='3' fill='%23E07A5F'/%3E%3Crect x='48' y='50' width='84' height='96' rx='15' fill='url(%23s)' stroke='%235D4037' stroke-width='3.5'/%3E%3Crect x='58' y='60' width='64' height='76' rx='9' fill='%23FFFBEB' stroke='%235D4037' stroke-width='2'/%3E%3Crect x='65' y='50' width='8' height='96' fill='%23E07A5F'/%3E%3Crect x='107' y='50' width='8' height='96' fill='%23E07A5F'/%3E%3Crect x='62' y='83' width='14' height='8' rx='2.5' fill='%23F4D35E' stroke='%235D4037' stroke-width='1.5'/%3E%3Crect x='104' y='83' width='14' height='8' rx='2.5' fill='%23F4D35E' stroke='%235D4037' stroke-width='1.5'/%3E%3Cpath d='M76,50 Q90,40 104,50' fill='none' stroke='%235D4037' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='63' cy='151' r='6.5' fill='%235D4037'/%3E%3Ccircle cx='117' cy='151' r='6.5' fill='%235D4037'/%3E%3C/svg%3E">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    [v-cloak] { display: none; }
+
+    /* 手繪小清新色彩變數：預設【🌺 璇璇】溫潤米紙白 × 粉彩玫瑰茶 × 可可棕線條 */
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --soft: #F7EFEA;
+      --ink: #4A3B32;
+      --sub: #7D6B5D;
+      --muted: #B0A094;
+      --accent: #D9828B;
+      --accent-soft: #FBECEF;
+      --border: #DFD3C8;
+      --sketch-line: #5D4A3E;
+      --pill-bg: #F3EAD8;
+      --pill-ink: #5C4B32;
+    }
+
+    /* 切換為【🌿 啊依咕の清單】清新鼠尾草綠 × 奶油黃 */
+    body.ayigu {
+      --bg: #F6F9F5;
+      --soft: #ECF3EA;
+      --ink: #384439;
+      --sub: #647566;
+      --muted: #98A89A;
+      --accent: #739E82;
+      --accent-soft: #E5F1E8;
+      --border: #CDD9CE;
+      --sketch-line: #49594B;
+      --pill-bg: #F5EED6;
+      --pill-ink: #554D32;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      /* 淡淡的手繪手帳方格紋底色 */
+      background-image: radial-gradient(var(--border) 0.75px, transparent 0.75px);
+      background-size: 18px 18px;
+      color: var(--ink);
+      padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+      overflow-x: hidden;
+      transition: background-color 0.25s ease;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px dashed var(--border);
+    }
+    body.ayigu header { background: rgba(246, 249, 245, 0.94); }
+
+    /* 手繪小清新卡片：微不規則手繪圓角與溫潤描邊陰影 */
+    .sketch-card {
+      background: var(--card);
+      border: 1.5px solid var(--sketch-line);
+      border-radius: 18px 15px 17px 14px;
+      box-shadow: 2px 3px 0px var(--border);
+      overflow: hidden;
+    }
+
+    .sketch-btn {
+      border: 1.5px solid var(--sketch-line);
+      border-radius: 14px 12px 14px 11px;
+      box-shadow: 1.5px 2px 0px var(--border);
+      transition: transform 0.12s ease;
+    }
+    .sketch-btn:active { transform: translate(1px, 1px); box-shadow: none; }
+
+    .soft-pill {
+      background: var(--pill-bg);
+      color: var(--pill-ink);
+      border: 1px dashed var(--sketch-line);
+    }
+
+    .done-pill {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 1.5px solid var(--sketch-line);
+    }
+
+    /* 手繪勾選框 */
+    .box {
+      border: 1.8px solid var(--sketch-line);
+      border-radius: 7px 6px 8px 6px;
+      background: #FFFDF9;
+      transition: all 0.18s ease;
+    }
+    .checked .box {
+      background: var(--accent);
+      border-color: var(--sketch-line);
+    }
+    .checked .lbl {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .checked { opacity: 0.62; }
+
+    .chev { transition: transform 0.2s ease; }
+    .open .chev { transform: rotate(180deg); }
+
+    /* 底部固定導覽列（隔離水平滑動，防止連帶滑動主畫面） */
+    .nav-wrap {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--card);
+      border-top: 1.5px dashed var(--sketch-line);
+      padding: 10px 0 calc(14px + env(safe-area-inset-bottom, 0px));
+      touch-action: none;
+    }
+    .nav-scroll {
+      display: flex; gap: 8px; overflow-x: auto; padding: 0 12px;
+      touch-action: pan-x; overscroll-behavior: contain; scrollbar-width: none;
+    }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+
+    /* 簡潔手繪風安檢提醒小標籤 */
+    .tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 8px; border: 1px solid; }
+    .t-chk { background: #FFF6E6; color: #A6631B; border-color: #E5BA73; }
+    .t-bag { background: #EBF4FA; color: #2D6A8E; border-color: #96C2DB; }
+    .t-pwr { background: #FDECEF; color: #A84452; border-color: #E39AA4; }
+    .t-liq { background: #EDF6F1; color: #366B52; border-color: #93C4AC; }
+  </style>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <header class="py-2.5">
+      <div class="max-w-lg mx-auto px-3.5">
+        <!-- 頂部標題與可愛手繪行李箱圖示 -->
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <!-- 保留可愛手繪行李箱 SVG -->
+            <div class="w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 sketch-btn" style="background: linear-gradient(135deg, #F6D365 0%, #FDA085 100%);">
+              <svg viewBox="0 0 64 64" class="w-6 h-6" aria-hidden="true">
+                <rect x="25" y="7" width="14" height="11" rx="3" fill="none" stroke="#4A3B32" stroke-width="3"/>
+                <rect x="15" y="17" width="34" height="38" rx="7" fill="#FFF3CD" stroke="#4A3B32" stroke-width="3"/>
+                <line x1="23" y1="17" x2="23" y2="55" stroke="#E07A5F" stroke-width="3.5"/>
+                <line x1="41" y1="17" x2="41" y2="55" stroke="#E07A5F" stroke-width="3.5"/>
+                <circle cx="21" cy="57" r="2.8" fill="#4A3B32"/>
+                <circle cx="43" cy="57" r="2.8" fill="#4A3B32"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h1 class="text-[16px] font-bold tracking-wide truncate">行李確認清單</h1>
+              <p class="text-[11px] truncate" style="color:var(--sub)">進度自動儲存</p>
+            </div>
+          </div>
+
+          <!-- 兩人合計進度條 -->
+          <div class="text-right w-28 shrink-0">
+            <div class="text-[11px] font-bold mb-1">合計 {{ grandDone }}/{{ grandTotal }} ({{ grandPct }}%)</div>
+            <div class="h-2.5 rounded-full overflow-hidden p-0.5 bg-white" style="border: 1.5px solid var(--sketch-line);">
+              <div class="h-full rounded-full transition-all duration-300" :style="{ width: grandPct + '%', background: 'var(--accent)' }"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 雙人員切換按鈕 -->
+        <div class="grid grid-cols-2 gap-2 mb-2.5">
+          <button
+            @click="switchPerson('xuan')"
+            class="sketch-btn flex items-center justify-between px-3 py-1.5 text-[13px] font-bold"
+            :style="person === 'xuan' ? { background: 'var(--accent)', color: '#FFFFFF' } : { background: '#FFFFFF', color: 'var(--sub)' }"
+          >
+            <span>🌺 璇璇</span>
+            <span
+              class="text-[11px] px-2 py-0.5 rounded-full"
+              :class="person === 'xuan' ? 'bg-white/25 text-white' : ''"
+              :style="person === 'xuan' ? {} : { background: 'var(--soft)' }"
+            >{{ xuanDone }}/{{ db.items.xuan.length }}</span>
+          </button>
+          <button
+            @click="switchPerson('ayigu')"
+            class="sketch-btn flex items-center justify-between px-3 py-1.5 text-[13px] font-bold"
+            :style="person === 'ayigu' ? { background: 'var(--accent)', color: '#FFFFFF' } : { background: '#FFFFFF', color: 'var(--sub)' }"
+          >
+            <span>🌿 啊依咕の清單</span>
+            <span
+              class="text-[11px] px-2 py-0.5 rounded-full"
+              :class="person === 'ayigu' ? 'bg-white/25 text-white' : ''"
+              :style="person === 'ayigu' ? {} : { background: 'var(--soft)' }"
+            >{{ ayiguDone }}/{{ db.items.ayigu.length }}</span>
+          </button>
+        </div>
+
+        <!-- 緊湊工具列 -->
+        <div class="flex items-center gap-1.5">
+          <div class="relative flex-1 min-w-0">
+            <input
+              v-model="query"
+              placeholder="✎ 搜尋物品..."
+              class="w-full h-8 pl-2.5 pr-6 rounded-xl text-xs bg-white outline-none"
+              style="border: 1.5px solid var(--sketch-line);"
+            >
+            <button
+              v-if="normalizedQuery"
+              @click="query = ''"
+              class="absolute right-2 top-1/2 -translate-y-1/2 text-xs"
+              style="color:var(--muted)"
+            >✕</button>
+          </div>
+          <button
+            @click="unpackedOnly = !unpackedOnly"
+            class="sketch-btn h-8 px-2.5 text-[11px] font-bold shrink-0"
+            :style="unpackedOnly ? { background: 'var(--accent)', color: '#FFFFFF' } : { background: '#FFFFFF', color: 'var(--ink)' }"
+          >未打包</button>
+          <button @click="toggleDrawer()" class="sketch-btn h-8 px-2.5 text-[11px] font-bold soft-pill shrink-0">＋ 新增</button>
+          <button
+            @click="editMode = !editMode"
+            class="h-8 px-2 rounded-xl text-[11px] font-bold shrink-0"
+            :style="editMode ? { background: 'var(--accent)', color: '#FFFFFF' } : { background: 'transparent', color: 'var(--sub)' }"
+          >{{ editMode ? '完成' : '編輯' }}</button>
+        </div>
+
+        <!-- 可收合的精簡新增小表單 -->
+        <div v-show="addOpen" class="mt-2 sketch-card">
+          <div class="p-2.5 space-y-2">
+            <div class="flex items-center justify-between border-b border-dashed pb-1.5" style="border-color:var(--border)">
+              <div class="flex gap-1.5">
+                <button
+                  @click="setAddMode('item')"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold"
+                  :class="addMode === 'item' ? 'text-white' : 'soft-pill'"
+                  :style="addMode === 'item' ? { background: 'var(--accent)' } : {}"
+                >新增物品</button>
+                <button
+                  @click="setAddMode('cat')"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold"
+                  :class="addMode === 'cat' ? 'text-white' : 'soft-pill'"
+                  :style="addMode === 'cat' ? { background: 'var(--accent)' } : {}"
+                >新增大項</button>
+              </div>
+              <button @click="toggleDrawer(false)" class="text-xs px-1.5" style="color:var(--muted)">✕</button>
+            </div>
+
+            <div v-show="addMode === 'item'" class="space-y-1.5">
+              <div class="flex gap-1.5">
+                <select v-model="newItemCat" class="flex-1 h-8 px-2 rounded-xl text-xs outline-none" style="background:var(--soft);border:1.5px solid var(--sketch-line)">
+                  <option v-for="c in currentCats" :key="c.id" :value="c.id">{{ c.emoji }} {{ c.full }}</option>
+                </select>
+                <select v-model="newItemTag" class="w-28 h-8 px-2 rounded-xl text-xs outline-none shrink-0" style="background:var(--soft);border:1.5px solid var(--sketch-line)">
+                  <option value="">無標籤</option>
+                  <option value="須託運">✈️ 須託運</option>
+                  <option value="須隨身手提">🎒 須隨身手提</option>
+                  <option value="限帶2個/禁用充">⚠️ 限帶2個/禁用充</option>
+                  <option value="液體限制">💧 液體限制</option>
+                </select>
+              </div>
+              <div class="flex gap-1.5">
+                <input
+                  ref="itemInputRef"
+                  v-model="newItemText"
+                  @keydown.enter="onItemEnter"
+                  placeholder="輸入新物品名稱..."
+                  class="flex-1 min-w-0 h-8 px-2.5 rounded-xl text-xs outline-none"
+                  style="background:var(--soft);border:1.5px solid var(--sketch-line)"
+                >
+                <button @click="addItem" class="sketch-btn h-8 px-3.5 text-xs font-bold text-white shrink-0" style="background:var(--accent)">加入</button>
+              </div>
+            </div>
+
+            <div v-show="addMode === 'cat'" class="flex gap-1.5">
+              <select v-model="newCatEmoji" class="w-14 h-8 px-1 rounded-xl text-sm text-center shrink-0" style="background:var(--soft);border:1.5px solid var(--sketch-line)">
+                <option v-for="em in emojiOptions" :key="em" :value="em">{{ em }}</option>
+              </select>
+              <input
+                ref="catInputRef"
+                v-model="newCatName"
+                @keydown.enter="onCatEnter"
+                placeholder="新大項名稱..."
+                class="flex-1 min-w-0 h-8 px-2.5 rounded-xl text-xs outline-none"
+                style="background:var(--soft);border:1.5px solid var(--sketch-line)"
+              >
+              <button @click="addCat" class="sketch-btn h-8 px-3 text-xs font-bold soft-pill shrink-0">建立</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-lg mx-auto px-3.5 pt-3">
+      <div class="flex items-center justify-between text-[11px] font-bold mb-2.5 px-1">
+        <span>{{ personShortName }}：已完成 {{ currentDone }} / {{ currentItems.length }} 項 ({{ currentPct }}%)</span>
+        <button @click="toggleAllExpand" class="px-2.5 py-1 rounded-xl soft-pill">
+          {{ allExpanded ? '收合全部大項' : '展開全部大項' }}
+        </button>
+      </div>
+
+      <div
+        v-if="!loadError && currentItems.length && currentDone === currentItems.length"
+        class="mb-3 p-3 rounded-2xl text-center text-xs font-bold done-pill"
+      >
+        🌱 打包完成！{{ personShortName }}的物品都準備好囉！
+      </div>
+
+      <div class="space-y-2.5">
+        <div v-if="loadError" class="sketch-card p-6 text-center text-xs space-y-2" style="color:var(--sub)">
+          <p class="font-bold">⚠️ {{ loadError }}</p>
+        </div>
+
+        <template v-else>
+          <div
+            v-if="!shownCount && (unpackedOnly || normalizedQuery)"
+            class="sketch-card p-8 text-center text-xs"
+            style="color:var(--sub)"
+          >
+            {{ unpackedOnly && !normalizedQuery ? '這區已全部打包完成！' : '找不到符合的物品' }}
+          </div>
+
+          <section
+            v-for="cat in visibleCategories"
+            :key="cat.id"
+            class="sketch-card"
+            :class="{ open: cat.isOpen }"
+          >
+            <div
+              @click="toggleExp(cat.id)"
+              class="flex items-center justify-between px-3.5 py-3 cursor-pointer"
+              :class="{ 'border-b border-dashed': cat.isOpen }"
+              :style="{ borderColor: 'var(--border)', background: cat.isOpen ? 'var(--soft)' : 'transparent' }"
+            >
+              <div class="flex items-center gap-2 min-w-0">
+                <span>{{ cat.emoji }}</span>
+                <h2 class="text-[14px] font-bold truncate">{{ cat.full }}</h2>
+                <span
+                  class="text-[11px] font-bold px-2 py-0.5 rounded-full"
+                  :class="cat.allCount && cat.doneCount === cat.allCount ? 'done-pill' : 'soft-pill'"
+                >
+                  {{ cat.allCount && cat.doneCount === cat.allCount ? '✓ 完成' : `${cat.doneCount}/${cat.allCount}` }}
+                </span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button @click.stop="quickAdd(cat.id)" class="w-7 h-7 rounded-full text-sm font-bold" style="color:var(--accent)">＋</button>
+                <button
+                  v-if="editMode"
+                  @click.stop="delCat(cat.id)"
+                  class="w-7 h-7 rounded-full text-xs font-bold"
+                  style="background:#FDECEF;color:#A84452"
+                >×</button>
+                <span v-else class="chev text-xs px-1" style="color:var(--muted)">▼</span>
+              </div>
+            </div>
+
+            <div v-if="cat.isOpen" class="divide-y divide-dashed" style="border-color:var(--border)">
+              <template v-if="cat.filteredItems.length">
+                <div
+                  v-for="item in cat.filteredItems"
+                  :key="item.id"
+                  class="flex items-center justify-between gap-2 px-3.5 py-2.5"
+                  :class="{ checked: item.checked }"
+                >
+                  <div @click="toggleChk(item)" class="flex-1 min-w-0 flex items-start gap-2.5 cursor-pointer">
+                    <div class="box w-5 h-5 flex items-center justify-center text-white text-xs font-bold shrink-0 mt-0.5">
+                      {{ item.checked ? '✓' : '' }}
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-wrap items-center gap-1.5">
+                      <span class="lbl text-[14px] break-words">{{ item.text }}</span>
+                      <span v-if="item.tag" class="tag" :class="tagCls(item.tag)">{{ item.tag }}</span>
+                    </div>
+                  </div>
+                  <button
+                    v-if="editMode"
+                    @click="delItem(item.id)"
+                    class="w-7 h-7 rounded-full text-xs font-bold shrink-0"
+                    style="background:#FDECEF;color:#A84452"
+                  >×</button>
+                </div>
+              </template>
+              <div v-else class="py-5 text-center text-xs" style="color:var(--muted)">
+                尚無項目，點「＋」可新增
+              </div>
+            </div>
+          </section>
+        </template>
+      </div>
+
+      <div class="mt-6 flex justify-center gap-4 text-[11px]" style="color:var(--muted)">
+        <button @click="askAction('reset')">🔄 重置本頁勾選</button>
+        <span>•</span>
+        <button @click="askAction('restore')">📋 恢復預設項目</button>
+      </div>
+    </main>
+
+    <!-- 底部固定分類導覽列 -->
+    <nav class="nav-wrap">
+      <div class="nav-scroll max-w-lg mx-auto">
+        <button
+          v-for="nav in navCategories"
+          :key="nav.id"
+          @click="pickCat(nav.id)"
+          class="sketch-btn shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold"
+          :style="catFilter === nav.id ? { background: 'var(--accent)', color: '#FFFFFF' } : { background: 'var(--soft)', color: 'var(--ink)' }"
+        >
+          <span>{{ nav.emoji }}</span>
+          <span>{{ nav.name }}</span>
+          <span
+            class="text-[10px] px-1.5 rounded-full"
+            :class="catFilter === nav.id ? 'bg-white/25 text-white' : (nav.total && !nav.remaining ? 'done-pill' : 'soft-pill')"
+          >{{ nav.total && !nav.remaining ? '✓' : nav.remaining }}</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 復原提示 Toast -->
+    <div
+      class="fixed left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs text-white shadow-md transition-all"
+      :class="toast.visible ? 'opacity-100 translate-y-0' : 'opacity-0 pointer-events-none translate-y-3'"
+      style="bottom:calc(82px + env(safe-area-inset-bottom,0px));background:var(--sketch-line)"
+    >
+      <span class="truncate">{{ toast.message }}</span>
+      <button
+        v-if="toast.showUndo"
+        @click="undoDelete"
+        class="px-2.5 py-0.5 rounded-lg font-bold text-[11px] shrink-0"
+        style="background:#F6D365;color:#4A3B32"
+      >復原</button>
+    </div>
+
+    <!-- 確認對話框 Modal -->
+    <div
+      v-if="modalAct"
+      @click.self="closeModal"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4"
+      style="background:rgba(74,59,50,0.4)"
+    >
+      <div class="sketch-card w-full max-w-xs text-center">
+        <div class="p-5">
+          <h3 class="text-[15px] font-bold mb-1.5">{{ modalTitle }}</h3>
+          <p class="text-xs mb-4" style="color:var(--sub)">{{ modalDesc }}</p>
+          <div class="flex gap-2">
+            <button @click="closeModal" class="sketch-btn flex-1 h-9 text-xs font-bold" style="background:var(--soft)">取消</button>
+            <button @click="confirmModal" class="sketch-btn flex-1 h-9 text-xs font-bold text-white" style="background:var(--accent)">確定</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./checklist.js"></script>
+  <script>
+    const { createApp, ref, reactive, computed, watch, nextTick, onMounted } = Vue;
+
+    const KEY = 'packing_list_sketch_v7';
+    const PERSONS = ['xuan', 'ayigu'];
+
+    const hashKey = s => {
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36);
+    };
+
+    function parseChecklistJson(raw) {
+      const cats = { xuan: [], ayigu: [] };
+      const items = { xuan: [], ayigu: [] };
+      PERSONS.forEach(p => {
+        const list = Array.isArray(raw?.[p]) ? raw[p] : [];
+        list.forEach(c => {
+          const name = String(c.name || '').trim();
+          if (!name) return;
+          const id = c.id ? String(c.id) : `cat_${hashKey(name)}`;
+          cats[p].push({ id, name, emoji: c.emoji || '📦', full: c.full || name, custom: false });
+          const seen = {};
+          (Array.isArray(c.items) ? c.items : []).forEach(entry => {
+            let text = '', tag = '';
+            if (typeof entry === 'string') text = entry;
+            else if (Array.isArray(entry)) { text = entry[0] || ''; tag = entry[1] || ''; }
+            else if (entry && typeof entry === 'object') { text = entry.text || ''; tag = entry.tag || ''; }
+            text = String(text).trim();
+            if (!text) return;
+            const baseKey = `${id}::${text}`;
+            seen[baseKey] = (seen[baseKey] || 0) + 1;
+            const key = seen[baseKey] > 1 ? `${baseKey}#${seen[baseKey]}` : baseKey;
+            items[p].push({
+              id: `j_${p}_${hashKey(key)}`,
+              key,
+              cat: id,
+              text,
+              tag: String(tag || ''),
+              checked: false,
+              custom: false
+            });
+          });
+        });
+      });
+      return { cats, items };
+    }
+
+    function normalizeSaved(saved) {
+      return {
+        cats: { xuan: saved?.cats?.xuan || [], ayigu: saved?.cats?.ayigu || [] },
+        items: { xuan: saved?.items?.xuan || [], ayigu: saved?.items?.ayigu || [] },
+        removedCats: { xuan: saved?.removedCats?.xuan || [], ayigu: saved?.removedCats?.ayigu || [] },
+        removedItems: { xuan: saved?.removedItems?.xuan || [], ayigu: saved?.removedItems?.ayigu || [] }
+      };
+    }
+
+    function mergeWithSaved(parsed, savedRaw) {
+      if (!savedRaw) {
+        return {
+          cats: JSON.parse(JSON.stringify(parsed.cats)),
+          items: JSON.parse(JSON.stringify(parsed.items)),
+          removedCats: { xuan: [], ayigu: [] },
+          removedItems: { xuan: [], ayigu: [] }
+        };
+      }
+      const saved = normalizeSaved(savedRaw);
+      const out = {
+        cats: { xuan: [], ayigu: [] },
+        items: { xuan: [], ayigu: [] },
+        removedCats: { xuan: [], ayigu: [] },
+        removedItems: { xuan: [], ayigu: [] }
+      };
+
+      PERSONS.forEach(p => {
+        const jsonCats = parsed.cats[p];
+        const jsonItems = parsed.items[p];
+        const jsonCatIds = new Set(jsonCats.map(c => c.id));
+        const jsonItemKeys = new Set(jsonItems.map(i => i.key));
+
+        const removedCats = new Set(saved.removedCats[p].filter(id => jsonCatIds.has(id)));
+        const removedItems = new Set(saved.removedItems[p].filter(k => jsonItemKeys.has(k)));
+        out.removedCats[p] = [...removedCats];
+        out.removedItems[p] = [...removedItems];
+
+        const checkedByKey = new Map();
+        const checkedByText = new Map();
+        saved.items[p].forEach(i => {
+          if (i.key) checkedByKey.set(i.key, !!i.checked);
+          const tk = `${i.cat}::${i.text}`;
+          if (!checkedByText.has(tk)) checkedByText.set(tk, !!i.checked);
+        });
+
+        // 保留 JSON 大項（排除在介面手動刪除的大項）+ 使用者於介面自訂的大項
+        const mergedCats = jsonCats
+          .filter(c => !removedCats.has(c.id))
+          .map(c => ({ ...c }));
+        const mergedCatIds = new Set(mergedCats.map(c => c.id));
+        saved.cats[p].forEach(c => {
+          const isCustom = c.custom === true || String(c.id).startsWith('c_');
+          if (isCustom && !mergedCatIds.has(c.id)) {
+            mergedCats.push({ ...c, custom: true });
+            mergedCatIds.add(c.id);
+          }
+        });
+        out.cats[p] = mergedCats;
+
+        // 保留 JSON 物品（帶入已勾選狀態，排除手動刪除）+ 使用者於介面自訂的物品
+        const mergedItems = jsonItems
+          .filter(i => mergedCatIds.has(i.cat) && !removedItems.has(i.key))
+          .map(i => ({
+            ...i,
+            checked: checkedByKey.has(i.key)
+              ? checkedByKey.get(i.key)
+              : (checkedByText.get(`${i.cat}::${i.text}`) || false)
+          }));
+        const existingTextKeys = new Set(mergedItems.map(i => `${i.cat}::${i.text}`));
+        saved.items[p].forEach(i => {
+          const isCustom = i.custom === true || String(i.id).startsWith(`${p}_`);
+          if (isCustom && mergedCatIds.has(i.cat) && !existingTextKeys.has(`${i.cat}::${i.text}`)) {
+            mergedItems.push({ ...i, custom: true });
+          }
+        });
+        out.items[p] = mergedItems;
+      });
+      return out;
+    }
+
+    function loadChecklistData() {
+      if (!window.CHECKLIST_DATA || typeof window.CHECKLIST_DATA !== 'object') {
+        throw new Error('checklist.js 未載入或格式有誤');
+      }
+      return parseChecklistJson(window.CHECKLIST_DATA);
+    }
+
+    createApp({
+      setup() {
+        const db = reactive({
+          cats: { xuan: [], ayigu: [] },
+          items: { xuan: [], ayigu: [] },
+          removedCats: { xuan: [], ayigu: [] },
+          removedItems: { xuan: [], ayigu: [] }
+        });
+
+        const person = ref('xuan');
+        const catFilter = ref('all');
+        const query = ref('');
+        const unpackedOnly = ref(false);
+        const editMode = ref(false);
+        const addOpen = ref(false);
+        const addMode = ref('item');
+        const loadError = ref('');
+        const expanded = reactive({ xuan: {}, ayigu: {} });
+
+        // 新增表單狀態
+        const emojiOptions = ['📦', '💤', '🧸', '🎒', '📄', '🍱', '🎁', '🧼'];
+        const newItemCat = ref('');
+        const newItemTag = ref('');
+        const newItemText = ref('');
+        const newCatEmoji = ref('📦');
+        const newCatName = ref('');
+        const itemInputRef = ref(null);
+        const catInputRef = ref(null);
+
+        // Toast 與 Modal 狀態
+        const toast = reactive({ visible: false, message: '', showUndo: true });
+        const modalAct = ref(null);
+
+        let jsonDefault = null;
+        let lastDel = null;
+        let toastTimer = null;
+        let readyToSave = false;
+
+        // 統計與衍生資料
+        const normalizedQuery = computed(() => query.value.trim().toLowerCase());
+        const xuanDone = computed(() => db.items.xuan.filter(i => i.checked).length);
+        const ayiguDone = computed(() => db.items.ayigu.filter(i => i.checked).length);
+        const grandTotal = computed(() => db.items.xuan.length + db.items.ayigu.length);
+        const grandDone = computed(() => xuanDone.value + ayiguDone.value);
+        const grandPct = computed(() => grandTotal.value ? Math.round(grandDone.value / grandTotal.value * 100) : 0);
+
+        const currentCats = computed(() => db.cats[person.value]);
+        const currentItems = computed(() => db.items[person.value]);
+        const currentDone = computed(() => person.value === 'xuan' ? xuanDone.value : ayiguDone.value);
+        const currentPct = computed(() => currentItems.value.length ? Math.round(currentDone.value / currentItems.value.length * 100) : 0);
+        const personShortName = computed(() => person.value === 'xuan' ? '🌺 璇璇' : '🌿 啊依咕');
+
+        const allExpanded = computed(() =>
+          currentCats.value.length > 0 && currentCats.value.every(c => !!expanded[person.value][c.id])
+        );
+
+        const navCategories = computed(() => {
+          const list = [{ id: 'all', name: '全部', emoji: '🌼' }, ...currentCats.value];
+          return list.map(c => {
+            const items = c.id === 'all' ? currentItems.value : currentItems.value.filter(i => i.cat === c.id);
+            const remaining = items.filter(i => !i.checked).length;
+            return { ...c, total: items.length, remaining };
+          });
+        });
+
+        const visibleCategories = computed(() => {
+          const p = person.value;
+          const q = normalizedQuery.value;
+          const cats = catFilter.value === 'all'
+            ? currentCats.value
+            : currentCats.value.filter(c => c.id === catFilter.value);
+
+          const result = [];
+          cats.forEach(c => {
+            const cItems = currentItems.value.filter(i => i.cat === c.id);
+            const doneCount = cItems.filter(i => i.checked).length;
+            const filteredItems = cItems.filter(i =>
+              (!unpackedOnly.value || !i.checked) &&
+              (!q || i.text.toLowerCase().includes(q) || (i.tag && i.tag.toLowerCase().includes(q)))
+            );
+            if (!filteredItems.length && (unpackedOnly.value || q)) return;
+            result.push({
+              ...c,
+              allCount: cItems.length,
+              doneCount,
+              filteredItems,
+              isOpen: !!(expanded[p][c.id] || q || unpackedOnly.value)
+            });
+          });
+          return result;
+        });
+
+        const shownCount = computed(() =>
+          visibleCategories.value.reduce((sum, c) => sum + c.filteredItems.length, 0)
+        );
+
+        const modalWho = computed(() => person.value === 'xuan' ? '【🌺 璇璇】' : '【🌿 啊依咕の清單】');
+        const modalTitle = computed(() =>
+          modalAct.value === 'reset' ? `重置 ${modalWho.value} 勾選？` : `恢復 ${modalWho.value} 預設項目？`
+        );
+        const modalDesc = computed(() =>
+          modalAct.value === 'reset'
+            ? '將目前分頁恢復為未勾選（保留自訂增減）。'
+            : '從 checklist.js 還原目前分頁的預設大項與物品（不影響另一人）。'
+        );
+
+        const tagCls = t => (
+          t === '須託運' ? 't-chk'
+          : t === '須隨身手提' ? 't-bag'
+          : t === '限帶2個/禁用充' ? 't-pwr'
+          : 't-liq'
+        );
+
+        function applyDb(data) {
+          db.cats = data.cats;
+          db.items = data.items;
+          db.removedCats = data.removedCats;
+          db.removedItems = data.removedItems;
+        }
+
+        function save() {
+          if (!readyToSave || loadError.value) return;
+          try {
+            localStorage.setItem(KEY, JSON.stringify(db));
+          } catch (e) {}
+        }
+
+        function syncNewItemCat(preferredId = '') {
+          const cats = currentCats.value;
+          if (!cats.length) {
+            newItemCat.value = '';
+            return;
+          }
+          if (preferredId && cats.some(c => c.id === preferredId)) {
+            newItemCat.value = preferredId;
+          } else if (catFilter.value !== 'all' && cats.some(c => c.id === catFilter.value)) {
+            newItemCat.value = catFilter.value;
+          } else if (!cats.some(c => c.id === newItemCat.value)) {
+            newItemCat.value = cats[0].id;
+          }
+        }
+
+        function showToast(msg, showUndo = true) {
+          toast.message = msg;
+          toast.showUndo = showUndo;
+          toast.visible = true;
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => { toast.visible = false; }, 4000);
+        }
+
+        function load() {
+          let saved = null;
+          try {
+            const raw = localStorage.getItem(KEY) || localStorage.getItem('packing_list_compact_v6');
+            if (raw) saved = JSON.parse(raw);
+          } catch (e) {}
+
+          try {
+            jsonDefault = loadChecklistData();
+            applyDb(mergeWithSaved(jsonDefault, saved));
+            loadError.value = '';
+            readyToSave = true;
+            save();
+          } catch (err) {
+            if (saved) {
+              applyDb(normalizeSaved(saved));
+              loadError.value = '';
+              readyToSave = true;
+              setTimeout(() => showToast('⚠️ 無法讀取 checklist.js，目前顯示舊快取', false), 150);
+            } else {
+              loadError.value = '無法讀取 checklist.js，請確認檔案與 index.html 在同一個資料夾且語法正確。';
+            }
+          }
+          syncNewItemCat();
+        }
+
+        function switchPerson(p) {
+          if (person.value === p) return;
+          person.value = p;
+          catFilter.value = 'all';
+          query.value = '';
+          syncNewItemCat();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function focusActiveAddInput() {
+          nextTick(() => {
+            const el = addMode.value === 'item' ? itemInputRef.value : catInputRef.value;
+            if (el) el.focus();
+          });
+        }
+
+        function toggleDrawer(force) {
+          addOpen.value = typeof force === 'boolean' ? force : !addOpen.value;
+          if (addOpen.value) {
+            syncNewItemCat();
+            setTimeout(focusActiveAddInput, 40);
+          }
+        }
+
+        function setAddMode(m) {
+          addMode.value = m;
+          if (addOpen.value) focusActiveAddInput();
+        }
+
+        function quickAdd(cid) {
+          addMode.value = 'item';
+          addOpen.value = true;
+          syncNewItemCat(cid);
+          setTimeout(focusActiveAddInput, 40);
+        }
+
+        function addItem() {
+          const text = newItemText.value.trim();
+          if (!text) {
+            if (itemInputRef.value) itemInputRef.value.focus();
+            return;
+          }
+          const cat = newItemCat.value;
+          if (!cat) return;
+          const p = person.value;
+          db.items[p].push({
+            id: `${p}_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+            cat,
+            text,
+            tag: newItemTag.value,
+            checked: false,
+            custom: true
+          });
+          db.removedItems[p] = db.removedItems[p].filter(k => k !== `${cat}::${text}`);
+          expanded[p][cat] = true;
+          newItemText.value = '';
+          newItemTag.value = '';
+          addOpen.value = false;
+        }
+
+        function addCat() {
+          const name = newCatName.value.trim();
+          if (!name) {
+            if (catInputRef.value) catInputRef.value.focus();
+            return;
+          }
+          const p = person.value;
+          const id = `c_${Date.now()}`;
+          db.cats[p].push({ id, name, emoji: newCatEmoji.value, full: name, custom: true });
+          expanded[p][id] = true;
+          newCatName.value = '';
+          newItemCat.value = id;
+          setAddMode('item');
+        }
+
+        function onItemEnter(e) {
+          if (!e.isComposing) addItem();
+        }
+
+        function onCatEnter(e) {
+          if (!e.isComposing) addCat();
+        }
+
+        function toggleChk(item) {
+          item.checked = !item.checked;
+        }
+
+        function delItem(id) {
+          const p = person.value;
+          const arr = db.items[p];
+          const idx = arr.findIndex(x => x.id === id);
+          if (idx < 0) return;
+          const [item] = arr.splice(idx, 1);
+          if (!item.custom && item.key && !db.removedItems[p].includes(item.key)) {
+            db.removedItems[p].push(item.key);
+          }
+          lastDel = { type: 'item', person: p, item, idx };
+          showToast(`已刪除「${item.text}」`);
+        }
+
+        function delCat(cid) {
+          const p = person.value;
+          const carr = db.cats[p];
+          const cidx = carr.findIndex(c => c.id === cid);
+          if (cidx < 0) return;
+          const [cat] = carr.splice(cidx, 1);
+          if (!cat.custom && !db.removedCats[p].includes(cid)) {
+            db.removedCats[p].push(cid);
+          }
+          const removed = db.items[p].filter(i => i.cat === cid);
+          db.items[p] = db.items[p].filter(i => i.cat !== cid);
+          if (catFilter.value === cid) catFilter.value = 'all';
+          syncNewItemCat();
+          lastDel = { type: 'cat', person: p, cat, cidx, removed };
+          showToast(`已刪除大項「${cat.full}」`);
+        }
+
+        function undoDelete() {
+          if (!lastDel) return;
+          if (lastDel.type === 'item') {
+            db.items[lastDel.person].splice(lastDel.idx, 0, lastDel.item);
+            if (lastDel.item.key) {
+              db.removedItems[lastDel.person] = db.removedItems[lastDel.person].filter(k => k !== lastDel.item.key);
+            }
+          } else {
+            db.cats[lastDel.person].splice(lastDel.cidx, 0, lastDel.cat);
+            db.items[lastDel.person].push(...lastDel.removed);
+            db.removedCats[lastDel.person] = db.removedCats[lastDel.person].filter(id => id !== lastDel.cat.id);
+          }
+          lastDel = null;
+          clearTimeout(toastTimer);
+          toast.visible = false;
+          syncNewItemCat();
+        }
+
+        function toggleExp(cid) {
+          expanded[person.value][cid] = !expanded[person.value][cid];
+        }
+
+        function toggleAllExpand() {
+          const openAll = !allExpanded.value;
+          currentCats.value.forEach(c => { expanded[person.value][c.id] = openAll; });
+        }
+
+        function pickCat(cid) {
+          catFilter.value = cid;
+          if (cid !== 'all') expanded[person.value][cid] = true;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function askAction(act) {
+          modalAct.value = act;
+        }
+
+        function closeModal() {
+          modalAct.value = null;
+        }
+
+        function confirmModal() {
+          const p = person.value;
+          if (modalAct.value === 'reset') {
+            db.items[p].forEach(i => { i.checked = false; });
+          } else if (modalAct.value === 'restore') {
+            try { jsonDefault = loadChecklistData(); } catch (e) {}
+            if (!jsonDefault) {
+              closeModal();
+              showToast('無法讀取 checklist.js，請確認檔案與語法', false);
+              return;
+            }
+            db.cats[p] = JSON.parse(JSON.stringify(jsonDefault.cats[p]));
+            db.items[p] = JSON.parse(JSON.stringify(jsonDefault.items[p]));
+            db.removedCats[p] = [];
+            db.removedItems[p] = [];
+            expanded[p] = {};
+            catFilter.value = 'all';
+            syncNewItemCat();
+          }
+          closeModal();
+        }
+
+        // 切換人員時同步 body 主題 class
+        watch(person, p => {
+          document.body.classList.toggle('ayigu', p === 'ayigu');
+        }, { immediate: true });
+
+        // db 任一資料異動時自動寫入 localStorage
+        watch(db, save, { deep: true });
+
+        onMounted(load);
+
+        return {
+          db,
+          person,
+          catFilter,
+          query,
+          normalizedQuery,
+          unpackedOnly,
+          editMode,
+          addOpen,
+          addMode,
+          loadError,
+          emojiOptions,
+          newItemCat,
+          newItemTag,
+          newItemText,
+          newCatEmoji,
+          newCatName,
+          itemInputRef,
+          catInputRef,
+          toast,
+          modalAct,
+          xuanDone,
+          ayiguDone,
+          grandTotal,
+          grandDone,
+          grandPct,
+          currentCats,
+          currentItems,
+          currentDone,
+          currentPct,
+          personShortName,
+          allExpanded,
+          navCategories,
+          visibleCategories,
+          shownCount,
+          modalTitle,
+          modalDesc,
+          tagCls,
+          switchPerson,
+          toggleDrawer,
+          setAddMode,
+          quickAdd,
+          addItem,
+          addCat,
+          onItemEnter,
+          onCatEnter,
+          toggleChk,
+          delItem,
+          delCat,
+          undoDelete,
+          toggleExp,
+          toggleAllExpand,
+          pickCat,
+          askAction,
+          closeModal,
+          confirmModal
+        };
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
