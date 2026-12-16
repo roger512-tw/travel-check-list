@@ -28,7 +28,8 @@ window.CHECKLIST_DATA = {
         "髮雕",
         "電棒捲",
         "離子夾",
-        "梳子"
+        "梳子",
+        "Wei Test"
       ]
     },
     {
