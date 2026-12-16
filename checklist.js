@@ -131,6 +131,7 @@ window.CHECKLIST_DATA = {
       "full": "清潔用品 & 盥洗日常",
       "items": [
         "牙刷",
+        "牙膏",
         "洗面乳",
         "體香膏"
       ]
