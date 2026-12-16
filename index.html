@@ -331,12 +331,12 @@
               style="color:var(--muted)">✕</button>
           </div>
           <button @click="unpackedOnly = !unpackedOnly" class="kyoto-btn h-8 px-2.5 text-[11px] font-bold shrink-0"
-            :style="unpackedOnly ? { background: 'var(--accent)', color: '#FAF6EE', borderColor: 'var(--accent-dark)' } : { background: 'var(--card)', color: 'var(--ink)' }">未打包</button>
+            :style="unpackedOnly ? { background: 'var(--accent)', color: '#FAF6EE', borderColor: 'var(--accent-dark)' } : { background: 'var(--card)', color: 'var(--ink)' }">未點檢</button>
           <button @click="toggleDrawer()" class="kyoto-btn h-8 px-2.5 text-[11px] font-bold soft-pill shrink-0">＋
-            新增</button>
+            追記</button>
           <button @click="editMode = !editMode" class="h-8 px-2 rounded-md text-[11px] font-bold shrink-0"
             :style="editMode ? { background: 'var(--wood)', color: '#FAF6EE' } : { background: 'transparent', color: 'var(--sub)' }">{{
-            editMode ? '完成' : '編輯' }}</button>
+            editMode ? '完成' : '整理' }}</button>
         </div>
 
         <!-- 可收合的新增小表單 -->
@@ -345,9 +345,9 @@
             <div class="flex items-center justify-between pb-2 border-b" style="border-color:var(--border)">
               <div class="flex gap-1.5">
                 <button @click="setAddMode('item')" class="px-2.5 py-1 rounded text-[11px] font-bold transition-colors"
-                  :class="addMode === 'item' ? 'kyoto-btn-primary' : 'soft-pill'">新增物品</button>
+                  :class="addMode === 'item' ? 'kyoto-btn-primary' : 'soft-pill'">追記物品</button>
                 <button @click="setAddMode('cat')" class="px-2.5 py-1 rounded text-[11px] font-bold transition-colors"
-                  :class="addMode === 'cat' ? 'kyoto-btn-primary' : 'soft-pill'">新增大項</button>
+                  :class="addMode === 'cat' ? 'kyoto-btn-primary' : 'soft-pill'">追記類目</button>
               </div>
               <button @click="toggleDrawer(false)" class="text-xs px-1.5" style="color:var(--muted)">✕</button>
             </div>
@@ -368,25 +368,25 @@
                   </select>
                 </div>
                 <div class="flex gap-1.5">
-                  <input ref="itemInputRef" v-model="newItemText" @keydown.enter="onItemEnter" placeholder="輸入新物品名稱..."
+                  <input ref="itemInputRef" v-model="newItemText" @keydown.enter="onItemEnter" placeholder="輸入追記物品名稱..."
                     class="kyoto-input flex-1 min-w-0 h-8 px-2.5 text-xs outline-none">
                   <button @click="addItem"
-                    class="kyoto-btn kyoto-btn-primary h-8 px-3.5 text-xs font-bold shrink-0">加入</button>
+                    class="kyoto-btn kyoto-btn-primary h-8 px-3.5 text-xs font-bold shrink-0">記下</button>
                 </div>
               </template>
               <div v-else class="py-2 text-center text-xs space-y-2" style="color:var(--sub)">
-                <p>尚未建立任何大項分類，請先建立大項後再新增物品。</p>
+                <p>尚未建立任何類目，請先建立類目後再追記物品。</p>
                 <button @click="setAddMode('cat')"
-                  class="kyoto-btn kyoto-btn-primary px-3 py-1 text-[11px] font-bold">前往建立大項</button>
+                  class="kyoto-btn kyoto-btn-primary px-3 py-1 text-[11px] font-bold">前往建立類目</button>
               </div>
             </div>
 
-            <!-- 新增大項表單 -->
+            <!-- 新增類目表單 -->
             <div v-show="addMode === 'cat'" class="flex gap-1.5">
               <select v-model="newCatEmoji" class="kyoto-input w-14 h-8 px-1 text-sm text-center shrink-0">
                 <option v-for="em in emojiOptions" :key="em" :value="em">{{ em }}</option>
               </select>
-              <input ref="catInputRef" v-model="newCatName" @keydown.enter="onCatEnter" placeholder="新大項名稱（例如：衣物、證件）..."
+              <input ref="catInputRef" v-model="newCatName" @keydown.enter="onCatEnter" placeholder="新類目名稱（例如：衣物、證件）..."
                 class="kyoto-input flex-1 min-w-0 h-8 px-2.5 text-xs outline-none">
               <button @click="addCat"
                 class="kyoto-btn kyoto-btn-primary h-8 px-3 text-xs font-bold shrink-0">建立</button>
@@ -400,10 +400,10 @@
       <!-- 狀態摘要與展開/收合控制 -->
       <div class="flex items-center justify-between text-[11px] font-bold mb-3 px-0.5">
         <span class="font-kyoto tracking-wide" style="color:var(--sub)">
-          wei の旅裝：已備齊 {{ doneCount }} / {{ totalCount }} 項（{{ pct }}%）
+          <span class="wei-sig">wei</span> 旅裝進度：已備齊 {{ doneCount }} / {{ totalCount }} 項（{{ pct }}%）
         </span>
         <button v-if="db.cats.length" @click="toggleAllExpand" class="kyoto-btn px-2.5 py-1 text-[11px] soft-pill">
-          {{ allExpanded ? '收合全部大項' : '展開全部大項' }}
+          {{ allExpanded ? '收合全部類目' : '展開全部類目' }}
         </button>
       </div>
 
@@ -431,15 +431,15 @@
                 wei 的支度帳目前為空白
               </h2>
               <p class="text-xs leading-relaxed" style="color:var(--sub)">
-                您可以直接點擊下方按鈕於網頁建立大項與物品，<br>
+                您可以直接點擊下方按鈕於網頁建立類目與物品，<br>
                 或開啟 <code class="px-1.5 py-0.5 rounded text-[11px]"
-                  style="background:var(--soft);color:var(--wood)">checklist.js</code> 依檔案內說明批次編輯預設清單。
+                  style="background:var(--soft);color:var(--wood)">checklist.js</code> 依檔案內說明批次編輯預設支度清單。
               </p>
             </div>
             <div class="pt-1 flex justify-center gap-2">
               <button @click="openNewCategory"
                 class="kyoto-btn kyoto-btn-primary px-4 py-2 text-xs font-bold tracking-wide">
-                ＋ 建立第一個大項
+                ＋ 建立第一個類目
               </button>
             </div>
           </div>
@@ -447,7 +447,7 @@
           <!-- 搜尋或篩選無結果 -->
           <div v-else-if="!shownCount && (unpackedOnly || normalizedQuery)" class="kyoto-card p-8 text-center text-xs"
             style="color:var(--sub)">
-            {{ unpackedOnly && !normalizedQuery ? '此分類已全數打包完備！' : '查無符合條件的物品' }}
+            {{ unpackedOnly && !normalizedQuery ? '此類目已全數點檢完備！' : '查無相符的旅裝物品' }}
           </div>
 
           <!-- 分類卡片清單 -->
@@ -466,7 +466,7 @@
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button @click.stop="quickAdd(cat.id)" class="w-7 h-7 rounded text-sm font-bold"
-                  style="color:var(--accent)" title="新增物品至此分類">＋</button>
+                  style="color:var(--accent)" title="追記物品至此類目">＋</button>
                 <button v-if="editMode" @click.stop="delCat(cat.id)" class="w-7 h-7 rounded text-xs font-bold"
                   style="background:var(--accent-soft);color:var(--accent)">×</button>
                 <span v-else class="chev text-[10px] px-1" style="color:var(--muted)">▼</span>
@@ -493,7 +493,7 @@
                 </div>
               </template>
               <div v-else class="py-5 text-center text-xs" style="color:var(--muted)">
-                此大項尚無物品，點選右側「＋」即可新增
+                此類目尚無物品，點選右側「＋」即可追記
               </div>
             </div>
           </section>
@@ -788,8 +788,8 @@
         );
         const modalDesc = computed(() =>
           modalAct.value === 'reset'
-            ? '將把所有物品恢復為「未勾選」，但會保留您新增的大項與物品。'
-            : '將以 checklist.js 的內容覆寫並還原預設大項與物品（網頁中自訂項目將被清除）。'
+            ? '將把所有旅裝恢復為「未點檢」，您自行追記的類目與物品皆會保留。'
+            : '將以 checklist.js 重新載入預設支度清單，網頁中自訂的項目會一併清除。'
         );
 
         const tagCls = t => (
@@ -953,7 +953,7 @@
             db.removedItems.push(item.key);
           }
           lastDel = { type: 'item', item, idx };
-          showToast(`已刪除「${item.text}」`);
+          showToast(`已移除「${item.text}」`);
         }
 
         function delCat(cid) {
@@ -968,7 +968,7 @@
           if (catFilter.value === cid) catFilter.value = 'all';
           syncNewItemCat();
           lastDel = { type: 'cat', cat, cidx, removed };
-          showToast(`已刪除大項「${cat.full}」`);
+          showToast(`已移除類目「${cat.full}」`);
         }
 
         function undoDelete() {
